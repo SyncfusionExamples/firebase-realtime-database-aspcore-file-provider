@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
@@ -152,7 +152,7 @@ namespace Syncfusion.EJ2.FileManager.FirebaseRealtimeFileProvider
             try
             {
                 int idValue = this.firebaseGetData.Select(x => x.Id).ToArray().Select(int.Parse).ToArray().Max();
-                this.getFirebaseRootNode.Patch(this.apiUrl + "/" + this.rootNode + "/" + data[0].Id, JsonConvert.SerializeObject(new UpdateChild() { hasChild = true, dateModified = DateTime.Now.ToString() }));
+                this.getFirebaseRootNode.Patch(this.apiUrl + "/" + this.rootNode + "/" + data[0].Id, JsonConvert.SerializeObject(new UpdateChild() { hasChild = true, dateModified = DateTime.Now.ToString("o") }));
                 this.GetRelativePath(data[0].Id, "/");
                 this.GetRelativeId(data[0].Id);
                 FileManagerDirectoryContent CreateData = new FileManagerDirectoryContent()
@@ -160,8 +160,8 @@ namespace Syncfusion.EJ2.FileManager.FirebaseRealtimeFileProvider
                     Id = (idValue + 1).ToString(),
                     Name = name,
                     Size = 0,
-                    DateCreated = DateTime.Now.ToString(),
-                    DateModified = DateTime.Now.ToString(),
+                    DateCreated = DateTime.Now.ToString("o"),
+                    DateModified = DateTime.Now.ToString("o"),
                     Type = "folder",
                     HasChild = false,
                     ParentId = data[0].Id,
@@ -380,7 +380,7 @@ namespace Syncfusion.EJ2.FileManager.FirebaseRealtimeFileProvider
                 FileManagerDirectoryContent[] emptyFolder = this.firebaseGetData.Where(x => x.ParentId == data[0].ParentId).Select(x => x).ToArray();
                 if (emptyFolder.Length == 0)
                 {
-                    this.getFirebaseRootNode.Patch(this.apiUrl + "/" + this.rootNode + "/" + data[0].ParentId, JsonConvert.SerializeObject(new UpdateChild() { hasChild = false, dateModified = DateTime.Now.ToString() }));
+                    this.getFirebaseRootNode.Patch(this.apiUrl + "/" + this.rootNode + "/" + data[0].ParentId, JsonConvert.SerializeObject(new UpdateChild() { hasChild = false, dateModified = DateTime.Now.ToString("o") }));
                 }
                 DeleteResponse.Files = removedFiles;
                 return DeleteResponse;
@@ -416,7 +416,7 @@ namespace Syncfusion.EJ2.FileManager.FirebaseRealtimeFileProvider
                     Name = newName,
                     Size = x.Size,
                     DateCreated = x.DateCreated,
-                    DateModified = (System.IO.Path.GetExtension(newName) == "folder") ? DateTime.Now.ToString() : x.DateModified,
+                    DateModified = (System.IO.Path.GetExtension(newName) == "folder") ? DateTime.Now.ToString("o") : x.DateModified,
                     Type = System.IO.Path.GetExtension(newName),
                     HasChild = x.HasChild,
                     FilterPath = x.FilterPath,
@@ -451,8 +451,8 @@ namespace Syncfusion.EJ2.FileManager.FirebaseRealtimeFileProvider
                     Id = (idVal + 1).ToString(),
                     Name = item.Name,
                     Size = 0,
-                    DateCreated = DateTime.Now.ToString(),
-                    DateModified = DateTime.Now.ToString(),
+                    DateCreated = DateTime.Now.ToString("o"),
+                    DateModified = DateTime.Now.ToString("o"),
                     Type = "folder",
                     HasChild = false,
                     ParentId = target.Id,
@@ -466,7 +466,7 @@ namespace Syncfusion.EJ2.FileManager.FirebaseRealtimeFileProvider
                 this.updateDBNode(CreateData, idVal);
                 if (target.HasChild == false)
                 {
-                    this.getFirebaseRootNode.Patch(this.apiUrl + "/" + this.rootNode + "/" + target.Id, JsonConvert.SerializeObject(new UpdateChild() { hasChild = true, dateModified = DateTime.Now.ToString() }));
+                    this.getFirebaseRootNode.Patch(this.apiUrl + "/" + this.rootNode + "/" + target.Id, JsonConvert.SerializeObject(new UpdateChild() { hasChild = true, dateModified = DateTime.Now.ToString("o") }));
                 }
             }
             this.filterPath = this.filterId = null;
@@ -488,8 +488,8 @@ namespace Syncfusion.EJ2.FileManager.FirebaseRealtimeFileProvider
                             Id = (idVal + 1).ToString(),
                             Name = child.Name,
                             Size = child.Content.Length,
-                            DateCreated = DateTime.Now.ToString(),
-                            DateModified = DateTime.Now.ToString(),
+                            DateCreated = DateTime.Now.ToString("o"),
+                            DateModified = DateTime.Now.ToString("o"),
                             Type = child.Type,
                             HasChild = false,
                             ParentId = idValue.ToString(),
@@ -554,8 +554,8 @@ namespace Syncfusion.EJ2.FileManager.FirebaseRealtimeFileProvider
                             Id = (idValue + 1).ToString(),
                             Name = item.Name,
                             Size = i[0].Content.Length,
-                            DateCreated = DateTime.Now.ToString(),
-                            DateModified = DateTime.Now.ToString(),
+                            DateCreated = DateTime.Now.ToString("o"),
+                            DateModified = DateTime.Now.ToString("o"),
                             Type = i[0].Type,
                             HasChild = false,
                             ParentId = targetData.Id,
@@ -624,12 +624,12 @@ namespace Syncfusion.EJ2.FileManager.FirebaseRealtimeFileProvider
                     FileManagerDirectoryContent[] targetItem = this.firebaseGetData.Where(x => x.Id == targetData.Id).Select(x => x).ToArray();
                     if (targetItem[0].HasChild == false)
                     {
-                        this.getFirebaseRootNode.Patch(this.apiUrl + "/" + this.rootNode + "/" + targetData.Id, JsonConvert.SerializeObject(new UpdateChild() { hasChild = true, dateModified = DateTime.Now.ToString() }));
+                        this.getFirebaseRootNode.Patch(this.apiUrl + "/" + this.rootNode + "/" + targetData.Id, JsonConvert.SerializeObject(new UpdateChild() { hasChild = true, dateModified = DateTime.Now.ToString("o") }));
                     }
                     copyFiles.Add(this.firebaseGetData.Where(x => x.Id == item.Id).Select(x => x).ToArray()[0]);
                     if (this.firebaseGetData.Where(x => x.ParentId == item.ParentId && x.Type == "folder").Select(x => x).ToArray().Length < 1)
                     {
-                        this.getFirebaseRootNode.Patch(this.apiUrl + "/" + this.rootNode + "/" + item.ParentId, JsonConvert.SerializeObject(new UpdateChild() { hasChild = false, dateModified = DateTime.Now.ToString() }));
+                        this.getFirebaseRootNode.Patch(this.apiUrl + "/" + this.rootNode + "/" + item.ParentId, JsonConvert.SerializeObject(new UpdateChild() { hasChild = false, dateModified = DateTime.Now.ToString("o") }));
                     }
                 }
                 catch (Exception e)
@@ -794,8 +794,8 @@ namespace Syncfusion.EJ2.FileManager.FirebaseRealtimeFileProvider
                                         Id = (idValue + 1).ToString(),
                                         Name = filename,
                                         Size = bytes.Length,
-                                        DateCreated = DateTime.Now.ToString(),
-                                        DateModified = DateTime.Now.ToString(),
+                                        DateCreated = DateTime.Now.ToString("o"),
+                                        DateModified = DateTime.Now.ToString("o"),
                                         Type = System.IO.Path.GetExtension(filename),
                                         HasChild = false,
                                         ParentId = data[0].Id,
@@ -849,8 +849,8 @@ namespace Syncfusion.EJ2.FileManager.FirebaseRealtimeFileProvider
                                     Id = (idValue + 1).ToString(),
                                     Name = filename,
                                     Size = bytes.Length,
-                                    DateCreated = DateTime.Now.ToString(),
-                                    DateModified = DateTime.Now.ToString(),
+                                    DateCreated = DateTime.Now.ToString("o"),
+                                    DateModified = DateTime.Now.ToString("o"),
                                     Type = System.IO.Path.GetExtension(filename),
                                     HasChild = false,
                                     ParentId = data[0].Id,
@@ -898,8 +898,8 @@ namespace Syncfusion.EJ2.FileManager.FirebaseRealtimeFileProvider
                                     Id = (idValue + 1).ToString(),
                                     Name = newName,
                                     Size = bytes.Length,
-                                    DateCreated = DateTime.Now.ToString(),
-                                    DateModified = DateTime.Now.ToString(),
+                                    DateCreated = DateTime.Now.ToString("o"),
+                                    DateModified = DateTime.Now.ToString("o"),
                                     Type = System.IO.Path.GetExtension(newName),
                                     HasChild = false,
                                     ParentId = data[0].Id,

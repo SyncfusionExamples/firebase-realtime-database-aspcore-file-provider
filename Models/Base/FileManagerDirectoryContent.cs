@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -33,9 +33,21 @@ namespace Syncfusion.EJ2.FileManager.Base
 
         public string PreviousName { get; set; }
 
-        public string DateModified { get; set; }
+        private string dateModified;
 
-        public string DateCreated { get; set; }
+        public string DateModified
+        {
+            get => dateModified;
+            set => dateModified = DateTime.TryParse(value, out var parsed) ? parsed.ToString("o") : value;
+        }
+
+        private string dateCreated;
+
+        public string DateCreated
+        {
+            get => dateCreated;
+            set => dateCreated = DateTime.TryParse(value, out var parsed) ? parsed.ToString("o") : value;
+        }
 
         public bool HasChild { get; set; }
 
